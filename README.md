@@ -36,7 +36,7 @@ GaN 모터 드라이버를 직접 설계해서 PMSM(영구자석 동기 전동�
 - [ ] 마일스톤 6: GaN 보드 교체, 스위칭 파형 확인
 - [ ] 마일스톤 7: 센서리스 관측기 검증
 
-세부 계획은 [로드맵](docs/05-roadmap.md) 참고
+세부 계획은 [로드맵](docs/05-roadmap.md)과 [연구·학습 세부 계획](docs/06-research-plan.md) 참고
 
 ## AI 활용
 
@@ -61,6 +61,7 @@ GaN 모터 드라이버를 직접 설계해서 PMSM(영구자석 동기 전동�
 | [03. 하드웨어 선정](docs/03-hardware-selection.md) | 모터·드라이버·MCU 선정 이유, 측정 장비 판단 |
 | [04. 부품 리스트(BOM)](docs/04-bom.md) | 1단계 구매 품목, 장비, GaN 보드 계획 |
 | [05. 로드맵과 안전 수칙](docs/05-roadmap.md) | 마일스톤, 학습 항목, 안전 수칙 |
+| [06. 연구·학습 세부 계획](docs/06-research-plan.md) | 단계별 일정, 이론·실습 병행 계획, 첫 학술대회 목표 |
 | [STM32CubeMX 보드 설정 정리](firmware/docs/01-cubemx-setup.md) | NUCLEO-G474RE bring-up 설정과 개념 |
 | [모터 이론 학습 체크리스트](study/checklist.md) | 전동기 기초부터 GaN 드라이버까지 64개 학습 항목 |
 
