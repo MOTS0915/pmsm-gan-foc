@@ -217,7 +217,7 @@ class PIController:
         self.integral += err * dt
         output = self.kp * err + self.ki * self.integral
         output_clamp = max(self.out_min, min(self.out_max, output))
-        self.integral += self.ki / self.kp *(output_clamp - output) * dt
+        self.integral += 1 / self.kp *(output_clamp - output) * dt
         return output_clamp
 
 
