@@ -131,7 +131,11 @@ def clarke(ia, ib, ic):
     Returns: (i_alpha, i_beta)
     """
     # TODO 1: 구현하세요
-    raise NotImplementedError("TODO 1: clarke()")
+    # raise NotImplementedError("TODO 1: clarke()")
+
+    i_alpha = ia
+    i_beta = (ib-ic)/SQRT3
+    return i_alpha, i_beta
 
 
 def park(alpha, beta, theta_e):
@@ -140,7 +144,11 @@ def park(alpha, beta, theta_e):
     Returns: (d, q)
     """
     # TODO 2: 구현하세요
-    raise NotImplementedError("TODO 2: park()")
+    # raise NotImplementedError("TODO 2: park()")
+    
+    d = alpha * math.cos(theta_e) + beta * math.sin(theta_e)
+    q = beta * math.cos(theta_e) - alpha * math.sin(theta_e)
+    return d, q
 
 
 def inv_park(d, q, theta_e):
@@ -149,7 +157,12 @@ def inv_park(d, q, theta_e):
     Returns: (alpha, beta)
     """
     # TODO 3: 구현하세요
-    raise NotImplementedError("TODO 3: inv_park()")
+    # raise NotImplementedError("TODO 3: inv_park()")
+
+    alpha = d * math.cos(theta_e) - q * math.sin(theta_e)
+    beta = d * math.sin(theta_e) + q * math.cos(theta_e)
+    return alpha, beta
+
 
 
 # =============================================================================
@@ -178,7 +191,36 @@ class PIController:
         Returns: 제한된 출력
         """
         # TODO 4: 구현하세요
-        raise NotImplementedError("TODO 4: PIController.update()")
+        # raise NotImplementedError("TODO 4: PIController.update()")
+
+        # Clamping 방식의 Anti-Windup
+        """
+        err = ref - meas
+        old_integral = self.integral
+        self.integral += err * dt
+        
+
+        output = self.kp * err + self.ki * self.integral
+
+        if(output>self.out_max):
+            output = min(output,self.out_max)
+            self.integral = old_integral
+        elif(output<self.out_min):
+            output = max(output, self.out_min)
+            self.integral = old_integral
+
+        return output
+        """
+
+        # Back-Calculation 방식의 Anti-Windup
+        err = ref - meas
+        self.integral += err * dt
+        output = self.kp * err + self.ki * self.integral
+        output_clamp = max(self.out_min, min(self.out_max, output))
+        self.integral += self.ki / self.kp *(output_clamp - output) * dt
+        return output_clamp
+
+
 
 
 # =============================================================================
