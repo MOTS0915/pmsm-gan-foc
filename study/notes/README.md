@@ -10,10 +10,10 @@
 | B. 3상 교류 | `b-three-phase.md` |
 | C. 전동기 기초 | `c-motor-basics.md` |
 | D. 전동기 종류와 구조 | `d-motor-types.md` |
-| E. PMSM 모델링 | `e-pmsm-model.md` |
+| E. PMSM 모델링 | [`e-pmsm-model.md`](e-pmsm-model.md) |
 | F. 성능 영역·손실·열 | `f-performance.md` |
 | G. 전력전자·인버터 | `g-power-electronics.md` |
-| H. 제어 | `h-control.md` |
+| H. 제어 | [`h-control.md`](h-control.md) |
 | I. 위치 센서·센서리스 | `i-sensors.md` |
 | J. 실측·파라미터 식별 | `j-measurement.md` |
 | K. 보호·안전 | `k-protection.md` |

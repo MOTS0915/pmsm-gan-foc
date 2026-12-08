@@ -59,10 +59,10 @@ python FOC_test.py
 
 ## 진행 체크리스트
 
-- [ ] TODO 1. `clarke()`: abc → αβ
-- [ ] TODO 2. `park()`: αβ → dq
-- [ ] TODO 3. `inv_park()`: dq → αβ
-- [ ] TODO 4. `PIController`: 출력 제한, anti-windup
+- [x] TODO 1. `clarke()`: abc → αβ
+- [x] TODO 2. `park()`: αβ → dq
+- [x] TODO 3. `inv_park()`: dq → αβ
+- [x] TODO 4. `PIController`: 출력 제한, anti-windup
 - [ ] TODO 5. `svpwm()`: SPWM → Min-Max 주입 SVPWM
 - [ ] TODO 6. `current_loop()`: 전류 제어 루프 조립
 - [ ] TODO 7. `speed_loop()`: 속도 제어 루프
@@ -83,3 +83,20 @@ python FOC_test.py
 - 이해한 점:
 - 결과 그래프:
 ```
+
+### TODO 1~3. 좌표 변환 `clarke()`, `park()`, `inv_park()` (2026-12-08)
+- 구현 내용: Clarke는 3상 합 0 조건으로 단순화한 i_α = i_a, i_β = (i_b − i_c)/√3, Park는 d·q축 단위벡터로의 내적, 역 Park는 두 단위벡터의 합
+- 막힌 부분: 처음 유도에서 cos 120°·sin 120° 값을 −1/√3, 1/2로 혼동, 단위원 120° 좌표 (−1/2, √3/2)로 수정, 2/3 계수 누락
+- Claude에게 질문하거나 도움받은 것: 투영 표로 식 세우는 방법, 2/3 계수의 의미(크기 불변 vs 전력 불변), 파이썬 함수에 식을 넣는 위치와 들여쓰기, 투영 인터랙티브 그림
+- 참고 자료: [E. PMSM 모델링 노트](../study/notes/e-pmsm-model.md)
+- 이해한 점: Clarke는 a·b·c 자기축(0°·120°·240°) 방향 화살표의 합을 직교 좌표로 읽는 것, 투영 합이 1.5배라 2/3으로 상 피크 크기에 맞춤, 3상 합이 0이면 전류 센서 2개로 충분, Park는 회전자와 함께 도는 좌표라 d·q가 직류가 됨
+- 결과: 단위 테스트 clarke·park·inv_park OK
+
+### TODO 4. `PIController` (2026-12-08)
+- 구현 내용: 출력 제한과 anti-windup, 클램핑 방식(주석으로 보존)과 백 캘큘레이션 방식 두 가지 작성, 백 캘큘레이션 사용
+- 막힌 부분: 백 캘큘레이션의 원리와 Kb 선택
+- Claude에게 질문하거나 도움받은 것: 클램핑과 백 캘큘레이션 차이, 되먹임의 의미(줄다리기 평형), Kb = Ki/Kp 근거와 Kb·Δt 상한, 응답 비교 시뮬레이션
+- 참고 자료: [H. 제어 노트](../study/notes/h-control.md)
+- 이해한 점: 와인드업은 포화 중 적분 누적으로 생기는 오버슈트, 백 캘큘레이션은 잘린 양을 적분기에 되먹여 한계 근처에 묶어 두는 방식
+- 결과: 단위 테스트 PI OK
+- 리뷰 (Claude, 2026-12-08): 적분 상태를 ∫e로 저장하는 구조라 되먹임 항에 Ki/Kp를 곱하면 실효 Kb가 Ki²/Kp가 됨, 단위 테스트는 통과하지만 STAGE 2 전류 루프 게인(Ki/Kp = 500, Δt = 100 µs)에서는 실효 Kb·Δt ≈ 47로 적분기 발산, (u_sat − u)/Kp·Δt로 수정 필요 (노트의 "구현 시 주의" 참고)
